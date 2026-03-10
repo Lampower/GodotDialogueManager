@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DialogueGraph" load_steps=2 format=3 uid="uid://bxdmgob02mfgk"]
+
+[ext_resource type="Script" uid="uid://dadcmfmx0o80b" path="res://addons/dialogue_editor/dialogue/dialogue_graph.gd" id="1_gs33w"]
+
+[resource]
+script = ExtResource("1_gs33w")
+start_node = "LineDialogueGraphNode"
+data = {
+"ChoiceDialogueGraphNode": {
+"connections": {
+0: "_GraphNode_26046",
+1: "_GraphNode_26198"
+},
+"content": "this is dialogue choice",
+"options": Array[String](["option 1", "option 2"]),
+"position": Vector2(420, -20),
+"signals": Array[String]([]),
+"sounds": Array[String]([]),
+"speaker": "Asker",
+"type": "ChoiceDialogueGraphNode"
+},
+"LineDialogueGraphNode": {
+"connections": {},
+"content": "this is first dialogue node",
+"position": Vector2(0, 0),
+"signals": Array[String]([]),
+"sounds": Array[String]([]),
+"speaker": "Asker",
+"type": "LineDialogueGraphNode"
+},
+"_GraphNode_26046": {
+"connections": {},
+"content": "answer on option 1",
+"position": Vector2(980, -220),
+"signals": Array[String]([]),
+"sounds": Array[String]([]),
+"speaker": "Me",
+"type": "LineDialogueGraphNode"
+},
+"_GraphNode_26198": {
+"connections": {},
+"content": "Next line of dialogue for option 2",
+"position": Vector2(1040, 300),
+"signals": Array[String]([]),
+"sounds": Array[String]([]),
+"speaker": "Asker",
+"type": "LineDialogueGraphNode"
+}
+}
+metadata/_custom_type_script = "uid://dadcmfmx0o80b"

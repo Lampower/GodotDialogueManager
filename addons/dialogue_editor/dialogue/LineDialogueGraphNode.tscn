@@ -1,0 +1,153 @@
+[gd_scene load_steps=2 format=3 uid="uid://c45jur407rjhu"]
+
+[ext_resource type="Script" uid="uid://bvoml4n67pgnh" path="res://addons/dialogue_editor/dialogue/line_graph_node.gd" id="1_u8wx1"]
+
+[node name="LineDialogueGraphNode" type="GraphNode"]
+offset_right = 300.0
+offset_bottom = 420.0
+resizable = true
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+slot/1/left_enabled = false
+slot/1/left_type = 0
+slot/1/left_color = Color(1, 1, 1, 1)
+slot/1/left_icon = null
+slot/1/right_enabled = false
+slot/1/right_type = 0
+slot/1/right_color = Color(1, 1, 1, 1)
+slot/1/right_icon = null
+slot/1/draw_stylebox = true
+slot/2/left_enabled = false
+slot/2/left_type = 0
+slot/2/left_color = Color(1, 1, 1, 1)
+slot/2/left_icon = null
+slot/2/right_enabled = false
+slot/2/right_type = 0
+slot/2/right_color = Color(1, 1, 1, 1)
+slot/2/right_icon = null
+slot/2/draw_stylebox = true
+script = ExtResource("1_u8wx1")
+
+[node name="DialogContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Speaker" type="TextEdit" parent="DialogContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 8
+placeholder_text = "Speaker"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="OptionButton" type="OptionButton" parent="DialogContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "en"
+popup/item_0/id = 0
+popup/item_1/text = "en"
+popup/item_1/id = 1
+
+[node name="AddButton" type="Button" parent="DialogContainer/HBoxContainer"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "+"
+
+[node name="RemoveButton" type="Button" parent="DialogContainer/HBoxContainer"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "-"
+
+[node name="LangText" type="LineEdit" parent="DialogContainer/HBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "new lang"
+
+[node name="Message" type="TextEdit" parent="DialogContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 8
+placeholder_text = "Message"
+
+[node name="SignalContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SignalContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+
+[node name="AddSignal" type="Button" parent="SignalContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+text = "Add"
+
+[node name="RemoveSignal" type="Button" parent="SignalContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+text = "Del"
+
+[node name="SignalText" type="TextEdit" parent="SignalContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "signal name"
+
+[node name="SignalList" type="ItemList" parent="SignalContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="FileContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="FileDialog" type="FileDialog" parent="FileContainer"]
+title = "Open File(s)"
+file_mode = 1
+filters = PackedStringArray("*.ogg ; OGG", "*.wav ; WAV", "*.mp3 ; MP3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FileContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+
+[node name="AddSound" type="Button" parent="FileContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+text = "Add"
+
+[node name="RemoveSound" type="Button" parent="FileContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+text = "Del"
+
+[node name="Label" type="Label" parent="FileContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "sounds for dialogue"
+horizontal_alignment = 1
+
+[node name="SoundList" type="ItemList" parent="FileContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="item_selected" from="DialogContainer/HBoxContainer/OptionButton" to="." method="_on_item_selected"]
+[connection signal="pressed" from="DialogContainer/HBoxContainer/AddButton" to="." method="_on_lang_added"]
+[connection signal="pressed" from="DialogContainer/HBoxContainer/RemoveButton" to="." method="_on_lang_remove"]
+[connection signal="text_changed" from="DialogContainer/Message" to="." method="_on_message_text_changed"]
+[connection signal="pressed" from="SignalContainer/HBoxContainer/AddSignal" to="." method="_on_add_signal_pressed"]
+[connection signal="pressed" from="SignalContainer/HBoxContainer/RemoveSignal" to="." method="_on_remove_signal_pressed"]
+[connection signal="pressed" from="FileContainer/HBoxContainer/AddSound" to="." method="_on_add_sound_pressed"]
+[connection signal="pressed" from="FileContainer/HBoxContainer/RemoveSound" to="." method="_on_remove_sound_pressed"]
